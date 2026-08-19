@@ -5,7 +5,7 @@ that matches candidates to jobs based on skills, using a graph database
 (CognoDB / Neo4j-compatible) instead of a normal relational one.
 
 **Live demo:** https://skillgraph-production-5aba.up.railway.app/
-**Screen recording:** Screenshots/video.mp4
+**Screen recording:** [Screenshots/video.mp4](Screenshots/video.mp4)
 
 ## What it does / why I picked this
 
