@@ -4,8 +4,8 @@ This is my submission for the Wexa AI CognoDB take-home. It's a small app
 that matches candidates to jobs based on skills, using a graph database
 (CognoDB / Neo4j-compatible) instead of a normal relational one.
 
-**Live demo:** _add link after deploying_
-**Screen recording:** _add link_
+**Live demo:** https://skillgraph-production-5aba.up.railway.app/
+**Screen recording:** Screenshots/video.mp4
 
 ## What it does / why I picked this
 
@@ -99,11 +99,13 @@ Cypher):
 
 ## Deploying
 
-Pushed this to Render's free tier — build command
-`pip install -r requirements.txt`, start command `gunicorn app:app` (the
-`Procfile` already has this). Add the three env vars in Render's dashboard,
-then run `seed_data.py` once locally pointed at the same CognoDB instance
+Pushed this to Railway — it auto-detects the Python app and uses the
+`Procfile` (`web: gunicorn app:app`) to start it. Added the CognoDB env
+vars (`NEO4J_URI`, `NEO4J_PASSWORD`, etc.) in Railway's Variables tab,
+then ran `seed_data.py` once locally pointed at the same CognoDB instance
 so the deployed app has data to show.
+
+Live at: https://skillgraph-production-5aba.up.railway.app/
 
 ## If the database is down
 
@@ -114,4 +116,14 @@ page.
 
 ## Screenshots
 
-_add screenshots before submitting_
+![Home / dashboard](Screenshots/1.png)
+![Job recommendations](Screenshots/2.png)
+![Skill gap view](Screenshots/3.png)
+![Candidate neighborhood graph](Screenshots/4.png)
+![Peer recommendations](Screenshots/5.png)
+![Job detail page](Screenshots/6.png)
+
+## Demo Video
+
+[Watch the demo video](Screenshots/video.mp4)
+
