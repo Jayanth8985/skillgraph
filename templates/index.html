@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkillGraph</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header class="topbar">
+  <div>
+    <h1>SkillGraph</h1>
+    <p class="tagline">candidate &amp; job matching, powered by a graph db</p>
+  </div>
+  <div class="candidate-picker">
+    <label for="candidate-select">Candidate:</label>
+    <select id="candidate-select"></select>
+  </div>
+</header>
+
+<main id="app" class="layout" hidden>
+
+  <section class="panel">
+    <h2>Profile</h2>
+    <div id="profile-body"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Skill network</h2>
+    <p class="hint">Skills you have, related skills, and the jobs those skills connect to.</p>
+    <div id="graph-canvas" class="graph-canvas"></div>
+    <div class="legend">
+      <span><i class="dot dot-candidate"></i> you</span>
+      <span><i class="dot dot-skill"></i> your skill</span>
+      <span><i class="dot dot-skill-related"></i> related skill</span>
+      <span><i class="dot dot-job"></i> job</span>
+      <span><i class="dot dot-company"></i> company</span>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Best matching jobs</h2>
+    <p class="hint">Ranked by how many required skills you cover (counting one hop of related skills too).</p>
+    <div id="matches-body"></div>
+  </section>
+
+  <section class="panel">
+    <h2>People like you also applied to</h2>
+    <p class="hint">Jobs applied to by candidates who applied to the same jobs as you.</p>
+    <div id="peers-body"></div>
+  </section>
+
+  <section class="panel wide">
+    <h2>Skill gap for a job</h2>
+    <select id="job-select"></select>
+    <div id="gap-body"></div>
+  </section>
+
+</main>
+
+<div id="empty-state" class="state-box" hidden>
+  <h2>No data yet</h2>
+  <p>Run <code>python seed_data.py</code> then reload this page.</p>
+</div>
+
+<div id="error-state" class="state-box error" hidden>
+  <h2>Can't reach the database</h2>
+  <p id="error-message"></p>
+  <p class="hint">Check NEO4J_URI / NEO4J_USER / NEO4J_PASSWORD and that the CognoDB instance is up.</p>
+  <button id="retry-button">Retry</button>
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
